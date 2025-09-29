@@ -1,11 +1,9 @@
 <template>
     <Page title="Content" :backAction="{ onAction: goBack }">
         <Card>
-            <Text as="h2" variant="headingMd">AI model</Text>
             <CardSection>
                 <FormLayout>
-                    <Checkbox v-for="contentType in contentTypes" :key="contentType.value" :label="contentType.label"
-                        v-model="contentType.checked" />
+                    <Checkbox v-for="(checked, contentName) in content" :key="contentName" :label="contentName" v-model="content[contentName]" />
                 </FormLayout>
             </CardSection>
         </Card>
@@ -18,16 +16,32 @@
 </template>
 
 <script>
+import FooterButton from '@/components/Button/FooterButton.vue';
+import axios from '@/axios';
+
 export default {
+    components: { FooterButton },
     data() {
         return {
-            contentTypes: [
-                { label: "Products", value: "products", checked: false },
-                { label: "Collections", value: "collections", checked: false },
-                { label: "Blogs", value: "blogs", checked: false },
-                { label: "All pages", value: "all_pages", checked: false },
-            ],
+            content: {
+                Products: false,
+                Collections: false,
+                Blogs: false,
+                "All pages": false,
+            },
+            initialContent: {
+                Products: false,
+                Collections: false,
+                Blogs: false,
+                "All pages": false,
+            },
         };
+    },
+    mounted() {
+        axios.get('/settings').then(response => {
+            this.content = response.setting.content;
+            this.initialContent = JSON.parse(JSON.stringify(response.setting.content));
+        });
     },
     methods: {
         goBack() {
@@ -36,17 +50,21 @@ export default {
             this.$router.push('/');
         },
         save() {
-            const selectedContentTypes = this.contentTypes
-                .filter((contentType) => contentType.checked)
-                .map((contentType) => contentType.value);
-            console.log("Selected content types:", selectedContentTypes);
-            // Here you would typically save the selected content types to your backend.
+            axios.post('/settings', { content: this.content }).then(() => {
+                this.initialContent = JSON.parse(JSON.stringify(this.content));
+                const saveBar = document.getElementById('save-bar');
+                saveBar?.hide();
+            });
         },
+        discard() {
+            this.content = JSON.parse(JSON.stringify(this.initialContent));
+            const saveBar = document.getElementById('save-bar');
+            saveBar?.hide();
+        }
     },
     computed: {
         isDirty() {
-            const dirty = JSON.stringify(this.general) !== JSON.stringify(this.initialGeneral) ||
-                JSON.stringify(this.design) !== JSON.stringify(this.initialDesign);
+            const dirty = JSON.stringify(this.content) !== JSON.stringify(this.initialContent) 
             const saveBar = document.getElementById('save-bar');
             if (saveBar) {
                 if (dirty) {
