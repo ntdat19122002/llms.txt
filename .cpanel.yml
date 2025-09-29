@@ -1,0 +1,6 @@
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/username/be   # thư mục backend trên hosting
+    - /bin/rsync -av --delete ./be/ $DEPLOYPATH/
+    - cd $DEPLOYPATH && npm install --production
+    - touch $DEPLOYPATH/tmp/restart.txt
