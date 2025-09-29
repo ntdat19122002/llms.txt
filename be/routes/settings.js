@@ -2,7 +2,6 @@ import express from "express";
 import { settingRepository } from '../dabtabase/db.js';
 import { getStoreByUrl } from "../services/shopifyStoreServiece.js";
 import verifySessionToken from "../midlewares/sessionToken.js";
-import { saveSettingMetafield } from "../utils/shopify/metafield.js";
 
 const router = express.Router();
 
@@ -13,21 +12,16 @@ router.post("/", verifySessionToken, async (req, res) => {
 
         if (setting) {
             // Update existing setting
-            setting.general = req.body.general;
-            setting.design = req.body.design;
             setting.AIModels = req.body.AIModels;
         } else {
             // Create new setting
             setting = settingRepository.create({
-                general: req.body.general,
-                design: req.body.design,
                 AIModels: req.body.AIModels,
                 store: existingStore
             });
         }
 
         await settingRepository.save(setting);
-        await saveSettingMetafield(existingStore, setting.general, setting.design);
         return res.json({ success: true, setting });
     } catch (error) {
         console.error("Error saving setting:", error);

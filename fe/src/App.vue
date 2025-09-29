@@ -8,7 +8,7 @@ import { AppProvider } from '@ownego/polaris-vue'
   <div class="main">
     <div class="content">
       <RouteShopify />
-      <AppProvider :i18n="locales">
+      <AppProvider>
         <RouterView />
       </AppProvider>
       <Footer/>

@@ -41,10 +41,8 @@ export default {
     },
     mounted() {
         axios.get('/settings').then(response => {
-            if (response.data.setting && response.data.setting.AIModels) {
-                this.AIModels = response.data.setting.AIModels;
-                this.initialAIModels = JSON.parse(JSON.stringify(response.data.setting.AIModels));
-            }
+            this.AIModels = response.setting.AIModels;
+            this.initialAIModels = JSON.parse(JSON.stringify(response.setting.AIModels));
         });
     },
     methods: {
