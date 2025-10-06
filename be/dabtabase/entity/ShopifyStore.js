@@ -56,4 +56,11 @@ export const ShopifyStore = new EntitySchema({
       nullable: true,
     },
   },
+  relations: {
+    llmsTxt: {
+      type: "one-to-one",
+      target: "LlmsTxt",
+      inverseSide: "store",
+    },
+  },
 });
