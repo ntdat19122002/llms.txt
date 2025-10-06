@@ -1,6 +1,7 @@
 import express from "express";
-import { settingRepository } from '../dabtabase/db.js';
+import { llmsTxtRepository, settingRepository } from '../dabtabase/db.js';
 import { getStoreByUrl } from "../services/shopifyStoreServiece.js";
+import { updateLlmsTxt } from "../services/llms.services.js";
 
 const router = express.Router();
 
@@ -8,12 +9,15 @@ router.post("/", async (req, res) => {
     try {
         const existingStore = await getStoreByUrl(req.storeUrl);
         let setting = await settingRepository.findOne({ where: { store: { id: existingStore.id } } });
+        let { AIModels, content } = req.body
         if (setting) {
             // Update existing setting
-            if(req.body?.AIModels)
-                setting.AIModels = req.body.AIModels;
-            if(req.body?.content)
-                setting.content = req.body.content;
+            if (AIModels)
+                setting.AIModels = AIModels;
+            if (req.body?.content)
+                setting.content = content;
+
+            await updateLlmsTxt(content, existingStore)
         } else {
             // Create new setting
             setting = settingRepository.create({
@@ -38,7 +42,6 @@ router.get("/", async (req, res) => {
                 store: { id: existingStore.id },
             },
         });
-        console.log(setting);
         return res.json({ success: true, setting });
     } catch (error) {
         console.error("Error fetching setting:", error);

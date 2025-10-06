@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@shopify/shopify-api": "^12.0.0"
+  }
+}
