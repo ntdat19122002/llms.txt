@@ -39,6 +39,7 @@ router.get("/", verifySessionToken, async (req, res) => {
                 store: { id: existingStore.id },
             },
         });
+        console.log(setting);
         return res.json({ success: true, setting });
     } catch (error) {
         console.error("Error fetching setting:", error);
