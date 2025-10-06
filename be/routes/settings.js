@@ -1,11 +1,10 @@
 import express from "express";
 import { settingRepository } from '../dabtabase/db.js';
 import { getStoreByUrl } from "../services/shopifyStoreServiece.js";
-import verifySessionToken from "../midlewares/sessionToken.js";
 
 const router = express.Router();
 
-router.post("/", verifySessionToken, async (req, res) => {
+router.post("/", async (req, res) => {
     try {
         const existingStore = await getStoreByUrl(req.storeUrl);
         let setting = await settingRepository.findOne({ where: { store: { id: existingStore.id } } });
@@ -31,7 +30,7 @@ router.post("/", verifySessionToken, async (req, res) => {
     }
 });
 
-router.get("/", verifySessionToken, async (req, res) => {
+router.get("/", async (req, res) => {
     try {
         const existingStore = await getStoreByUrl(req.storeUrl);
         const setting = await settingRepository.findOne({

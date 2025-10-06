@@ -39,10 +39,12 @@ import shopifyRoutes from "./routes/shopify/auth.js";
 import webhookShopifyRoutes from "./routes/shopify/webhook.js";
 import settingsRoutes from './routes/settings.js'
 import verifySessionToken from './midlewares/sessionToken.js';
+import llmsRoutes from './routes/llms.js'
 
 app.use("/api/shopify", shopifyRoutes);
 app.use("/api/shopify", webhookShopifyRoutes);
 app.use("/api/settings", verifySessionToken, settingsRoutes)
+app.use("/ai/llms.txt", llmsRoutes)
 
 // API 404 (trả JSON đúng chuẩn)
 app.use((req, res, next) => {
