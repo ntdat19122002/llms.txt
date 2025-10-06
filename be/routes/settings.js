@@ -9,10 +9,12 @@ router.post("/", verifySessionToken, async (req, res) => {
     try {
         const existingStore = await getStoreByUrl(req.storeUrl);
         let setting = await settingRepository.findOne({ where: { store: { id: existingStore.id } } });
-
         if (setting) {
             // Update existing setting
-            setting.AIModels = req.body.AIModels;
+            if(req.body?.AIModels)
+                setting.AIModels = req.body.AIModels;
+            if(req.body?.content)
+                setting.content = req.body.content;
         } else {
             // Create new setting
             setting = settingRepository.create({

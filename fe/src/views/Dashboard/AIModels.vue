@@ -1,5 +1,5 @@
 <template>
-    <Page title="Content" :backAction="{ onAction: goBack }">
+    <Page title="AI models" :backAction="{ onAction: goBack }">
         <Card>
             <CardSection>
                 <FormLayout>

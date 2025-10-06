@@ -39,8 +39,10 @@ export default {
     },
     mounted() {
         axios.get('/settings').then(response => {
-            this.content = response.setting.content;
-            this.initialContent = JSON.parse(JSON.stringify(response.setting.content));
+            if (response.setting?.content){
+                this.content = response.setting.content;
+                this.initialContent = JSON.parse(JSON.stringify(response.setting.content));
+            }
         });
     },
     methods: {
